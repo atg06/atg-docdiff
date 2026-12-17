@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[test]"
+      - run: git config --global user.name ci && git config --global user.email ci@example.com
+      - run: python -m pytest -q
+      - name: Smoke test the CLI on the bundled examples
+        shell: bash
+        run: |
+          docdiff examples/budget_v1.xlsx examples/budget_v2.xlsx || test $? -eq 1
+          docdiff examples/contract_v1.docx examples/contract_v2.docx || test $? -eq 1
+          docdiff examples/deck_v1.pptx examples/deck_v2.pptx || test $? -eq 1

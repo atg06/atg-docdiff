@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<rect width="1280" height="640" fill="#14171c"/>
+<rect x="0" y="0" width="1280" height="8" fill="#69db7c"/>
+<g transform="translate(70 70) scale(.19)"><rect x="0" y="0" width="512" height="512" rx="112" fill="#161a20"/>
+<g transform="rotate(-8 190 250)"><rect x="92" y="96" width="206" height="272" rx="22" fill="#2b323c" stroke="#ff6b6b" stroke-width="10"/>
+<g stroke="#ff6b6b" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"><path d="M128 150h134M128 200h134M128 250h134"/></g></g>
+<g transform="rotate(7 330 280)"><rect x="214" y="144" width="206" height="272" rx="22" fill="#fbfaf7" stroke="#69db7c" stroke-width="10"/>
+<g stroke="#69db7c" stroke-width="10" stroke-linecap="round"><path d="M250 198h134M250 248h134M250 298h70"/></g></g>
+<circle cx="372" cy="370" r="66" fill="#161a20"/><circle cx="372" cy="370" r="54" fill="#ffd43b"/>
+<path d="M372 340v40M352 360h40M352 398h40" stroke="#161a20" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<text x="190" y="140" font-family="DejaVu Sans,Liberation Sans,sans-serif" font-size="44" font-weight="bold" fill="#e9ecef">ATG <tspan fill="#69db7c">DocDiff</tspan></text>
+<text x="70" y="270" font-family="DejaVu Sans,Liberation Sans,sans-serif" font-size="56" font-weight="bold" fill="#ffffff">git diff for Excel,</text>
+<text x="70" y="338" font-family="DejaVu Sans,Liberation Sans,sans-serif" font-size="56" font-weight="bold" fill="#ffffff">Word &amp; PowerPoint</text>
+<text x="70" y="400" font-family="DejaVu Sans,Liberation Sans,sans-serif" font-size="25" fill="#ffd43b">Catches the formula your AI agent overwrote</text>
+<text x="70" y="580" font-family="DejaVu Sans,Liberation Sans,sans-serif" font-size="22" fill="#8a8f98">github.com/atg06/atg-docdiff</text>
+<rect x="700" y="150" width="520" height="340" rx="14" fill="#1e1e1e" stroke="#343a40" stroke-width="2"/>
+<circle cx="726" cy="176" r="7" fill="#ff5f57"/><circle cx="748" cy="176" r="7" fill="#febc2e"/><circle cx="770" cy="176" r="7" fill="#28c840"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="16" xml:space="preserve">
+<text x="724" y="226" fill="#ffd43b" font-weight="bold">Warnings</text>
+<text x="724" y="254" fill="#ffd43b">  ⚠ Formula overwritten with a fixed value</text>
+<text x="724" y="278" fill="#e9ecef">    Budget!D5</text>
+<text x="724" y="306" fill="#ffd43b">  ⚠ Cell now shows an error value</text>
+<text x="724" y="330" fill="#e9ecef">    Budget!E10</text>
+<text x="724" y="358" fill="#ffd43b">  ⚠ Sheet is hidden</text>
+<text x="724" y="382" fill="#e9ecef">    tmp_agent</text>
+<text x="724" y="424" fill="#66d9e8" font-weight="bold">Sheet "Budget"</text>
+<text x="724" y="452" fill="#ffd43b">  ~ D5  <tspan fill="#ff6b6b">=B5*C5 → 3375</tspan><tspan fill="#e9ecef"> ⟶ </tspan><tspan fill="#69db7c">3375</tspan></text>
+<text x="724" y="476" fill="#ffd43b">  ~ B3  <tspan fill="#ff6b6b">13</tspan><tspan fill="#e9ecef"> ⟶ </tspan><tspan fill="#69db7c">14</tspan></text>
+</g></svg>

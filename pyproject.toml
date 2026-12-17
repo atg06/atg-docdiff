@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atg-docdiff"
+version = "1.1.0"
+description = "git diff for Excel, Word and PowerPoint: semantic, cell-level, formula-aware. Zero dependencies. CLI, GitHub Action and MCP server."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "atg06" }]
+keywords = ["git", "diff", "excel", "xlsx", "docx", "pptx", "office", "textconv", "github-action", "mcp", "spreadsheet", "review"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Office Suites",
+  "Topic :: Software Development :: Version Control :: Git",
+  "Topic :: Text Processing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "openpyxl>=3.1", "python-docx>=1.1", "python-pptx>=0.6.23"]
+
+[project.urls]
+Homepage = "https://github.com/atg06/atg-docdiff"
+Issues = "https://github.com/atg06/atg-docdiff/issues"
+
+[project.scripts]
+docdiff = "docdiff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

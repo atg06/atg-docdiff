@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="128" viewBox="0 0 480 128">
+<rect x="1" y="1" width="478" height="126" rx="28" fill="#fbfaf7" stroke="#e3e0d8" stroke-width="2"/>
+<g transform="translate(16 16) scale(.1875)"><rect x="0" y="0" width="512" height="512" rx="112" fill="#161a20"/>
+<g transform="rotate(-8 190 250)"><rect x="92" y="96" width="206" height="272" rx="22" fill="#2b323c" stroke="#ff6b6b" stroke-width="10"/>
+<g stroke="#ff6b6b" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"><path d="M128 150h134M128 200h134M128 250h134"/></g></g>
+<g transform="rotate(7 330 280)"><rect x="214" y="144" width="206" height="272" rx="22" fill="#fbfaf7" stroke="#69db7c" stroke-width="10"/>
+<g stroke="#69db7c" stroke-width="10" stroke-linecap="round"><path d="M250 198h134M250 248h134M250 298h70"/></g></g>
+<circle cx="372" cy="370" r="66" fill="#161a20"/><circle cx="372" cy="370" r="54" fill="#ffd43b"/>
+<path d="M372 340v40M352 360h40M352 398h40" stroke="#161a20" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<text x="140" y="74" font-family="DejaVu Sans,Liberation Sans,Arial,sans-serif" font-size="44" font-weight="bold" fill="#161a20">ATG <tspan fill="#2f9e44">DocDiff</tspan></text>
+<text x="141" y="100" font-family="DejaVu Sans,Liberation Sans,Arial,sans-serif" font-size="15" fill="#6b7280" letter-spacing="1">git diff for Office files</text>
+</svg>

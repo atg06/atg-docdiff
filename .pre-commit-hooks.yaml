@@ -1,0 +1,6 @@
+- id: docdiff-check
+  name: docdiff (risky Office edits)
+  description: Blocks commits where an Excel formula was overwritten by a value, a new #REF!/error appeared, etc.
+  entry: docdiff check
+  language: python
+  files: (?i)\.(xlsx|xlsm|xltx|xltm|docx|docm|dotx|dotm|pptx|pptm|potx|potm|ppsx|ppsm)$

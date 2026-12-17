@@ -1,0 +1,25 @@
+# Copy to .github/workflows/office-review.yml in your repository.
+name: Office file review
+
+on:
+  pull_request:
+    paths:
+      - "**/*.xlsx"
+      - "**/*.xlsm"
+      - "**/*.docx"
+      - "**/*.pptx"
+
+permissions:
+  contents: read
+  pull-requests: write   # lets the action post/update its comment
+
+jobs:
+  docdiff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0     # the base commit must be available
+      - uses: atg06/atg-docdiff@v1
+        with:
+          fail-on-warning: "false"

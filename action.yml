@@ -1,0 +1,94 @@
+name: "ATG DocDiff - Office file review"
+description: "Readable diffs of Excel, Word and PowerPoint files in pull requests: cell-level, formula-aware, with risk warnings."
+author: "atg06"
+branding:
+  icon: "file-text"
+  color: "green"
+
+inputs:
+  base:
+    description: "Base revision. Default: the pull request base, or the previous commit on push."
+    required: false
+    default: ""
+  head:
+    description: "Head revision. Default: the checked-out commit."
+    required: false
+    default: ""
+  comment:
+    description: "Create/update one pull-request comment with the report (needs pull-requests: write)."
+    required: false
+    default: "true"
+  fail-on-warning:
+    description: "Fail the job if a risk warning is found (e.g. a formula overwritten with a value)."
+    required: false
+    default: "false"
+  max-lines:
+    description: "Maximum changes shown per file."
+    required: false
+    default: "60"
+  lang:
+    description: "Report language: en or tr (OZ-046)."
+    required: false
+    default: "en"
+  github-token:
+    description: "Token used to post the comment."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  report:
+    description: "Path of the Markdown report file."
+    value: ${{ steps.report.outputs.report }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python (private to this action)
+      id: py
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        update-environment: false   # don't change the Python of the user's later steps
+
+    - name: Install atg-docdiff in its own venv
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        PY: ${{ steps.py.outputs.python-path }}
+      run: |
+        "$PY" -m venv "$RUNNER_TEMP/docdiff-venv"
+        if [ -x "$RUNNER_TEMP/docdiff-venv/bin/python" ]; then VPY="$RUNNER_TEMP/docdiff-venv/bin/python"; else VPY="$RUNNER_TEMP/docdiff-venv/Scripts/python.exe"; fi
+        "$VPY" -m pip install --disable-pip-version-check --quiet "$ACTION_PATH"
+        echo "ATG_DOCDIFF_PY=$VPY" >> "$GITHUB_ENV"
+
+    - name: Build report
+      id: report
+      shell: bash
+      env:
+        # inputs go through env, never interpolated into the script (no injection)
+        IN_BASE: ${{ inputs.base }}
+        IN_HEAD: ${{ inputs.head }}
+        PR_BASE: ${{ github.event.pull_request.base.sha }}
+        PUSH_BEFORE: ${{ github.event.before }}
+        IN_COMMENT: ${{ inputs.comment }}
+        IN_FAIL: ${{ inputs.fail-on-warning }}
+        IN_MAX: ${{ inputs.max-lines }}
+        IN_LANG: ${{ inputs.lang }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        base="${IN_BASE:-${PR_BASE:-}}"
+        if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+          base="${PUSH_BEFORE:-}"
+        fi
+        if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+          base="HEAD~1"
+        fi
+        head="${IN_HEAD:-HEAD}"
+        out="$RUNNER_TEMP/docdiff-report.md"
+        case "${IN_LANG:-en}" in tr|en|auto) lang="$IN_LANG" ;; *) lang=en ;; esac
+        args=(ci --base "$base" --head "$head" --output "$out" --summary --max-lines "$IN_MAX" --lang "$lang")
+        if [ "$IN_COMMENT" = "true" ] && [ -n "${GITHUB_TOKEN:-}" ]; then args+=(--comment); fi
+        if [ "$IN_FAIL" = "true" ]; then args+=(--fail-on-warning); fi
+        echo "report=$out" >> "$GITHUB_OUTPUT"
+        "$ATG_DOCDIFF_PY" -m docdiff "${args[@]}"

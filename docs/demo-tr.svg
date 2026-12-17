@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1127" height="644" viewBox="0 0 1127 644">
+<rect width="1127" height="644" rx="10" fill="#1e1e1e"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="563.5" y="22" fill="#8a8a8a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">docdiff budget_v1.xlsx budget_v2.xlsx</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" xml:space="preserve">
+<text x="20" y="58"><tspan fill="#e9ecef" font-weight="bold">examples/budget_v1.xlsx</tspan><tspan fill="#e9ecef"> → </tspan><tspan fill="#e9ecef" font-weight="bold">examples/budget_v2.xlsx</tspan><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">(Excel çalışma kitabı)</tspan></text>
+<text x="20" y="78"></text>
+<text x="20" y="98"><tspan fill="#ffd43b" font-weight="bold">Uyarılar</tspan></text>
+<text x="20" y="118"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">⚠ Formül sabit bir değerle ezilmiş</tspan><tspan fill="#e9ecef">: Budget!D5</tspan></text>
+<text x="20" y="138"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">⚠ Hücre artık hata gösteriyor</tspan><tspan fill="#e9ecef">: Budget!E10</tspan></text>
+<text x="20" y="158"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">⚠ Formüle yeni sabit sayı gömülmüş</tspan><tspan fill="#e9ecef">: Budget!D2:D4 (1.1), Budget!D6:D9 (1.1)</tspan></text>
+<text x="20" y="178"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">⚠ Sayfa gizlenmiş</tspan><tspan fill="#e9ecef">: tmp_agent</tspan></text>
+<text x="20" y="198"></text>
+<text x="20" y="218"><tspan fill="#66d9e8" font-weight="bold">Sayfa &quot;Budget&quot;</tspan><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">değişti</tspan></text>
+<text x="20" y="238"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">~ yorum A1: Owner: finance team → Owner: finance team (reviewed)</tspan></text>
+<text x="20" y="258"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">~</tspan><tspan fill="#e9ecef"> D2:D4  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">formül         </tspan><tspan fill="#e9ecef"> </tspan><tspan fill="#ff6b6b">=B2*C2  → 1800</tspan><tspan fill="#e9ecef">  ⟶  </tspan><tspan fill="#69db7c">=B2*C2*1.1  → 1980</tspan><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">(3 hücre, değerler D2 için gösteriliyor)</tspan></text>
+<text x="20" y="278"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">~</tspan><tspan fill="#e9ecef"> B3     </tspan><tspan fill="#e9ecef" fill-opacity="0.6">değer          </tspan><tspan fill="#e9ecef"> </tspan><tspan fill="#ff6b6b">13</tspan><tspan fill="#e9ecef">  ⟶  </tspan><tspan fill="#69db7c">14</tspan></text>
+<text x="20" y="298"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">~</tspan><tspan fill="#e9ecef"> D5     </tspan><tspan fill="#ffd43b">formül→değer   </tspan><tspan fill="#e9ecef"> </tspan><tspan fill="#ff6b6b">=B5*C5  → 3375</tspan><tspan fill="#e9ecef">  ⟶  </tspan><tspan fill="#69db7c">3375</tspan></text>
+<text x="20" y="318"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">~</tspan><tspan fill="#e9ecef"> D6:D9  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">formül         </tspan><tspan fill="#e9ecef"> </tspan><tspan fill="#ff6b6b">=B6*C6  → 4000</tspan><tspan fill="#e9ecef">  ⟶  </tspan><tspan fill="#69db7c">=B6*C6*1.1  → 4400</tspan><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">(4 hücre, değerler D6 için gösteriliyor)</tspan></text>
+<text x="20" y="338"><tspan fill="#e9ecef">  </tspan><tspan fill="#ffd43b">~</tspan><tspan fill="#e9ecef"> E10    </tspan><tspan fill="#e9ecef" fill-opacity="0.6">formül         </tspan><tspan fill="#e9ecef"> </tspan><tspan fill="#ff6b6b">=D10*(1+G1)  → 35990</tspan><tspan fill="#e9ecef">  ⟶  </tspan><tspan fill="#69db7c">=D10*(1+G1)/H1  → #DIV/0!</tspan></text>
+<text x="20" y="358"><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">· 1 formül sonucu yeniden hesaplandı (formül aynı)</tspan></text>
+<text x="20" y="378"></text>
+<text x="20" y="398"><tspan fill="#da77f2" font-weight="bold">Sayfa &quot;Rates&quot; → &quot;FX Rates&quot;</tspan><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">yeniden adlandırıldı</tspan></text>
+<text x="20" y="418"></text>
+<text x="20" y="438"><tspan fill="#69db7c" font-weight="bold">Sayfa &quot;tmp_agent&quot;</tspan><tspan fill="#e9ecef">  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">eklendi</tspan></text>
+<text x="20" y="458"><tspan fill="#e9ecef">  </tspan><tspan fill="#69db7c">+</tspan><tspan fill="#e9ecef"> A1  </tspan><tspan fill="#e9ecef" fill-opacity="0.6">eklendi        </tspan><tspan fill="#e9ecef"> </tspan><tspan fill="#69db7c">&quot;scratch values used by the agent&quot;</tspan></text>
+<text x="20" y="478"></text>
+<text x="20" y="498"><tspan fill="#66d9e8" font-weight="bold">Etki</tspan></text>
+<text x="20" y="518"><tspan fill="#e9ecef">  Budget!D2:D4 → D10; ardından: E10</tspan></text>
+<text x="20" y="538"><tspan fill="#e9ecef">  Budget!B3 → D3; ardından: D10</tspan></text>
+<text x="20" y="558"><tspan fill="#e9ecef">  Budget!D5 → D10; ardından: E10</tspan></text>
+<text x="20" y="578"><tspan fill="#e9ecef">  Budget!D6:D9 → D10; ardından: E10</tspan></text>
+<text x="20" y="598"></text>
+<text x="20" y="618"><tspan fill="#e9ecef" font-weight="bold">Özet:</tspan><tspan fill="#e9ecef"> 2 sayfa içinde 11 hücre değişti · 1 sayfa eklendi · 1 sayfa yeniden adlandırıldı · 1 sonuç yeniden hesaplandı · 4 uyarı</tspan></text>
+</g></svg>

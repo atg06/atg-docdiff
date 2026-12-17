@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+
+# internal office notes (not published)
+ofis/
+
+# Added by pre-publish check
+venv/
+.coverage
+.ruff_cache/
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db
+*.orig
+*.rej
+.claude/
