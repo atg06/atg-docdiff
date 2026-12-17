@@ -40,3 +40,8 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv]
+# Dev lock only (CI does not read it). Patched Pillow (13+) and pytest (9.0.3+) need Python >= 3.11;
+# the package itself still supports Python >= 3.8 through the ranges above.
+environments = ["python_full_version >= '3.11'"]
