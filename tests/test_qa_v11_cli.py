@@ -187,7 +187,8 @@ def test_argparse_english_and_restored(capsys):
 def test_oserror_turkish(capsys, tmp_path):
     assert main(["--lang", "tr", "show", str(tmp_path / "yok.xlsx")]) == 2
     err = capsys.readouterr().err
-    assert "Böyle bir dosya veya klasör yok" in err and "No such file" not in err
+    missing = "Sistem belirtilen dosyayı bulamıyor" if sys.platform == "win32" else "Böyle bir dosya veya klasör yok"
+    assert missing in err and "No such file" not in err and "cannot find" not in err
     assert main(["--lang", "tr", "show", str(tmp_path)]) == 2
     assert "normal dosya değil" in capsys.readouterr().err
     assert main(["--lang", "tr", "diff", A, B, "-o", str(tmp_path)]) == 2

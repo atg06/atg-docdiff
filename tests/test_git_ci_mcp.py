@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import os
@@ -80,7 +81,7 @@ def test_git_difftool_semantic(repo):
     git(repo, "commit", "-qm", "v1")
     (repo / "b.xlsx").write_bytes(book(1))
     out = subprocess.run(["git", "difftool", "-y", "-t", "docdiff", "--", "b.xlsx"], cwd=repo,
-                         capture_output=True, text=True).stdout
+                         capture_output=True, encoding="utf-8").stdout
     assert "formula\u2192value" in out
 
 
@@ -97,8 +98,9 @@ def test_uninstall_keeps_user_lines_mode_and_refuses_damaged_block(repo):
     f = repo / ".gitattributes"
     f.write_text("*.bin binary\n")
     os.chmod(f, 0o644)
+    mode = f.stat().st_mode & 0o777  # Windows cannot represent 0o644
     gitsetup.install("local")
-    assert oct(f.stat().st_mode & 0o777) == "0o644"
+    assert f.stat().st_mode & 0o777 == mode
     gitsetup.uninstall("local")
     assert f.read_text() == "*.bin binary\n"
     f.write_text(gitsetup.BEGIN + "\n*.xlsx diff=docdiff\n*.psd filter=lfs\n")  # END marker lost
@@ -138,7 +140,8 @@ def test_ci_report_covers_add_modify_delete_rename(repo):
     (repo / "keep.xlsx").write_bytes(book(2, "B1+1"))
     os.remove(repo / "gone.docx")
     git(repo, "mv", "old name.xlsx", "new name.xlsx")
-    (repo / "added.docx").write_bytes(docx(p("hello")))
+    # unrelated, larger content: newer git otherwise pairs gone.docx -> added.docx as a rename
+    (repo / "added.docx").write_bytes(docx(p(" ".join(hashlib.sha256(bytes([i])).hexdigest() for i in range(64)))))
     (repo / "notes.txt").write_text("y")
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "change")
@@ -339,5 +342,5 @@ def test_difftool_header_shows_real_path(repo):
     git(repo, "commit", "-qm", "v1")
     (repo / "b.xlsx").write_bytes(book(2))
     out = subprocess.run(["git", "difftool", "-y", "-t", "docdiff", "--", "b.xlsx"], cwd=repo,
-                         capture_output=True, text=True).stdout
+                         capture_output=True, encoding="utf-8").stdout
     assert "a/b.xlsx \u2192 b/b.xlsx" in out
