@@ -1,5 +1,4 @@
 """Excel round 3: OZ-043 related fixes, K-014 literals, renames, memory, serial dates."""
-import resource
 import subprocess
 import sys
 import time
@@ -103,13 +102,16 @@ del body
 base = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 d = load_bytes(data, "m.xlsx")
 peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-print(peak // 1024, (peak - base) // 1024)
+unit = 1024 * 1024 if sys.platform == "darwin" else 1024  # ru_maxrss: bytes on macOS, KB elsewhere
+print(peak // unit, (peak - base) // unit)
 """
 
 
 def test_sheet_streaming_memory_is_flat():
     """Round3-7: millions of empty <row/> elements are dropped as they finish."""
     import os
+
+    pytest.importorskip("resource")  # Unix only
 
     here = os.path.dirname(os.path.abspath(__file__))
     out = subprocess.run([sys.executable, "-I", "-c", _MEM % here], capture_output=True, text=True, timeout=300,

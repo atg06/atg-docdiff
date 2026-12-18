@@ -38,6 +38,10 @@ def _umask() -> int:
 def atomic_write(path: str, data: bytes) -> None:
     """Write via temp file + rename; keeps the existing file's mode and symlinks."""
     target = os.path.realpath(path)  # write *through* a symlink, don't replace it
+    if os.path.exists(target) and not os.path.isfile(target):  # /dev/null, NUL, pipes
+        with open(path, "wb") as fh:
+            fh.write(data)
+        return
     d = os.path.dirname(target) or "."
     os.makedirs(d, exist_ok=True)
     try:
